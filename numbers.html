@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>SidelineReel: look-alike numbers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Graduate&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <span class="brand">SidelineReel</span>
+      <span class="match">When 4 is read as 14</span>
+      <a class="button" href="index.html">Back to the photo demo</a>
+      <button class="reset" data-act="reset">Start over</button>
+    </div>
+    <nav aria-label="Steps">
+      <ol>
+        <li><button data-act="step" data-to="1">1. Coach checks clips <span id="badge" hidden></span></button></li>
+        <li><button data-act="step" data-to="2">2. Coach sends covers</button></li>
+        <li><button data-act="step" data-to="3">3. Parent opens the reel</button></li>
+      </ol>
+    </nav>
+  </header>
+  <main></main>
+  <div id="toast" role="status"><span></span><button data-act="undo">Undo</button></div>
+  <footer>
+    <p>To see the safety net, accept our guess on the first clip even though it is wrong. Send the covers, open Maya’s reel and tap “Not my kid”. The clip goes back to the coach.</p>
+    <p>Working prototype for the Product Manager assessment at <a href="https://ajaia.ai">Ajaia</a>. Names are made up, clips are drawn, and the number reading is scripted.</p>
+  </footer>
+  <script src="avatar.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

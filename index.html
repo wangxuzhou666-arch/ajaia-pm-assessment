@@ -14,25 +14,25 @@
   <header>
     <div class="bar">
       <span class="brand">SidelineReel</span>
-      <span class="match">Ridgeline U11 Girls, Saturday’s game</span>
-      <a class="button" href="detect.html">Try it on a real photo</a>
+      <span class="match">Ridgeline U11, Saturday’s game</span>
+      <a class="button" href="numbers.html">See the number mix-up</a>
       <button class="reset" data-act="reset">Start over</button>
     </div>
     <nav aria-label="Steps">
       <ol>
-        <li><button data-act="step" data-to="1">1. Coach checks clips <span id="badge" hidden></span></button></li>
+        <li><button data-act="step" data-to="1">1. Coach names the players <span id="badge" hidden></span></button></li>
         <li><button data-act="step" data-to="2">2. Coach sends covers</button></li>
         <li><button data-act="step" data-to="3">3. Parent opens the reel</button></li>
       </ol>
     </nav>
   </header>
   <main></main>
-  <div id="toast" role="status"><span></span><button data-act="undo">Undo</button></div>
+  <div id="toast" role="status"><span></span></div>
   <footer>
-    <p>To see the safety net, accept our guess on the first clip even though it is wrong. Send the covers, open Maya’s reel and tap “Not my kid”. The clip goes back to the coach.</p>
-    <p>Working prototype for the Product Manager assessment at <a href="https://ajaia.ai">Ajaia</a>. Names are made up, clips are drawn, and the number reading is scripted.</p>
+    <p>To see the safety net, name one player wrong on purpose. Send the covers, open that reel as the parent and tap “Not my kid”. It goes back to the coach.</p>
+    <p>The detector is real and runs in your browser. It finds people, it does not recognize faces, and no photo is uploaded. Working prototype for the Product Manager assessment at <a href="https://ajaia.ai">Ajaia</a>. Detector: MediaPipe EfficientDet Lite0, Apache 2.0.</p>
   </footer>
   <script src="avatar.js"></script>
-  <script src="app.js"></script>
+  <script type="module" src="main.js"></script>
 </body>
 </html>
