@@ -1,0 +1,146 @@
+/* Palette comes from a Saturday match: overcast sky, chalk, the team's royal kit, a referee's cards. */
+:root {
+  --fog: #e8eef3;
+  --chalk: #ffffff;
+  --ink: #14224a;
+  --ink-soft: #46537a;
+  --line: #bccad7;
+  --kit: #1f3fb8;
+  --kit-deep: #16308f;
+  --card: #ffd126;
+  --red: #b8293a;
+  --number: Graduate, Rockwell, "Arial Black", serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--fog);
+  color: var(--ink);
+  font: 400 17px/1.45 Barlow, "Helvetica Neue", Arial, sans-serif;
+}
+h1, h2, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1 { font-size: 34px; line-height: 1.1; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 19px; line-height: 1.25; font-weight: 600; }
+small { font-size: 15px; color: var(--ink-soft); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+button {
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--chalk);
+  border: 2px solid var(--line);
+  border-radius: 6px;
+  padding: 9px 16px;
+  min-height: 44px;
+  cursor: pointer;
+}
+button:hover { border-color: var(--kit); }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--kit); outline-offset: 3px; }
+button.primary { background: var(--kit); border-color: var(--kit); color: var(--chalk); }
+button.primary:hover { background: var(--kit-deep); border-color: var(--kit-deep); }
+button.plain { background: none; border-color: transparent; padding-inline: 0; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Header */
+header { background: var(--chalk); border-bottom: 2px solid var(--line); }
+.bar { max-width: 1240px; margin: auto; padding: 14px 28px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
+.brand { font: 400 22px/1 var(--number); color: var(--kit); }
+.match { color: var(--ink-soft); }
+.bar .reset { margin-left: auto; min-height: 36px; padding: 4px 12px; font-size: 15px; }
+nav ol { max-width: 1240px; margin: auto; padding: 8px 28px 0; display: flex; gap: 28px; }
+nav button { display: flex; align-items: center; gap: 9px; border: 0; border-bottom: 5px solid transparent; border-radius: 0; background: none; padding: 8px 0 7px; color: var(--ink-soft); text-align: left; }
+nav button:hover { color: var(--ink); }
+nav button[aria-current] { color: var(--ink); border-bottom-color: var(--kit); }
+#badge { background: var(--card); color: var(--ink); border-radius: 3px; min-width: 19px; height: 26px; padding: 0 5px; font-size: 15px; display: inline-grid; place-items: center; rotate: 6deg; }
+
+main { max-width: 1240px; margin: auto; padding: 28px 28px 40px; min-height: 560px; }
+
+/* Step 1: check */
+.check { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(330px, 1fr); gap: 36px; align-items: start; }
+.scene { display: block; width: 100%; height: 100%; }
+.footage .scene { aspect-ratio: 16 / 9; height: auto; border-radius: 6px 6px 0 0; }
+.controls { display: flex; align-items: center; gap: 10px; background: var(--ink); color: var(--chalk); padding: 10px 12px; border-radius: 0 0 6px 6px; }
+.controls button { background: transparent; color: inherit; border-color: #56649a; min-width: 84px; white-space: nowrap; }
+.controls button:hover, .controls button[data-act=slow][aria-pressed=true] { background: var(--chalk); color: var(--ink); border-color: var(--chalk); }
+.controls input { flex: 1; min-width: 60px; accent-color: var(--card); }
+.controls span { white-space: nowrap; }
+
+.cards { display: flex; gap: 9px; margin-bottom: 22px; }
+.card { width: 36px; height: 50px; border-radius: 4px; display: grid; place-items: center; font: 400 18px/1 var(--number); color: var(--chalk); }
+.card.wait { background: var(--card); }
+.card.done { background: var(--kit); }
+.card.gone { background: var(--red); }
+.card.now { rotate: 7deg; translate: 0 -3px; outline: 3px solid var(--ink); }
+
+.why { margin-top: 8px; font-size: 19px; }
+.shirts { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 12px; }
+.pick { flex: 1 1 140px; display: grid; justify-items: center; gap: 2px; padding: 16px 10px 10px; line-height: 1.25; }
+.pick:hover { background: #f2f6ff; }
+.shirt { display: block; max-width: 100%; height: auto; }
+.pick b { margin-top: 8px; }
+.pick small { font-weight: 500; }
+.other { display: flex; flex-wrap: wrap; gap: 10px; }
+.other button { flex: 1 1 auto; }
+.rest { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.note { margin-top: 20px; color: var(--ink-soft); }
+
+/* Step 2: covers */
+.covers-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 32px; margin-bottom: 24px; }
+.covers-head p { margin-top: 8px; max-width: 62ch; }
+.covers-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 20px; }
+.wall b, .wall small { display: block; }
+.wall b { margin-top: 9px; }
+.cover { aspect-ratio: 5 / 4; overflow: hidden; border-radius: 6px; }
+.number-card { width: 100%; height: 100%; background: var(--kit); color: var(--chalk); display: grid; place-content: center; justify-items: center; gap: 10px; font: 400 96px/1 var(--number); }
+.number-card b { margin: 0; font: 600 22px/1.2 Barlow, sans-serif; }
+
+/* Step 3: parent */
+.parent { display: grid; grid-template-columns: 392px minmax(0, 1fr); gap: 56px; align-items: start; }
+.phone { background: var(--chalk); border: 9px solid var(--ink); border-radius: 36px; padding: 22px 18px 24px; }
+.phone h1 { font-size: 27px; margin-bottom: 14px; }
+.screen { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 6px; }
+.screen .number-card { font-size: 150px; }
+.screen button { position: absolute; left: 14px; bottom: 14px; }
+.clips li { display: grid; grid-template-columns: 58px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.clips li:last-child { border-bottom: 0; }
+.clips li.on b { color: var(--kit); }
+.clips b, .clips small { display: block; line-height: 1.25; }
+.thumb { height: 58px; overflow: hidden; border-radius: 4px; }
+.none, .removed { margin-top: 14px; }
+.removed { background: var(--card); padding: 10px 12px; border-radius: 4px; font-weight: 500; }
+.families > div { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 22px; max-width: 460px; }
+.families > div button { width: 100px; padding: 10px 6px 7px; display: grid; justify-items: center; gap: 5px; }
+.families > div button[aria-pressed=true] { border-color: var(--kit); box-shadow: inset 0 0 0 1px var(--kit); }
+
+.empty { max-width: 560px; padding-top: 24px; }
+.empty p { margin: 10px 0 20px; }
+
+/* Message bar sits bottom left so it never covers a camera window in the bottom right. */
+#toast { position: fixed; left: 28px; bottom: 24px; display: flex; align-items: center; gap: 16px; background: var(--ink); color: var(--chalk); padding: 10px 12px 10px 18px; border-radius: 6px; visibility: hidden; opacity: 0; translate: 0 12px; transition: opacity .18s, translate .18s, visibility .18s; max-width: calc(100vw - 56px); }
+#toast.show { visibility: visible; opacity: 1; translate: 0 0; }
+#toast button { background: transparent; border-color: #56649a; color: inherit; min-height: 38px; padding: 4px 14px; }
+
+footer { width: min(1184px, 100% - 56px); margin: auto; padding: 20px 0 96px; border-top: 2px solid var(--line); color: var(--ink-soft); }
+footer p { max-width: 74ch; }
+footer p + p { margin-top: 8px; }
+footer a { color: var(--kit); }
+
+@media (max-width: 940px) {
+  .check, .parent { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  h1 { font-size: 28px; }
+  .bar, nav ol, main { padding-inline: 16px; }
+  footer { width: calc(100% - 32px); }
+  nav ol { gap: 16px; }
+  nav button { font-size: 15px; line-height: 1.2; }
+  .controls { flex-wrap: wrap; }
+  .phone { border-width: 6px; border-radius: 28px; }
+  #toast { left: 16px; bottom: 16px; max-width: calc(100vw - 32px); }
+}
+@media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
