@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>SidelineReel: find the players</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Graduate&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="bar solo">
+      <span class="brand">SidelineReel</span>
+      <span class="match">Real detection on a real photo</span>
+      <a class="button" href="index.html">Back to the coach flow</a>
+    </div>
+  </header>
+  <main>
+    <section class="check">
+      <div class="footage">
+        <div class="photo"><img id="photo" src="match.jpg" alt="Adult soccer players during a match"><div id="boxes"></div></div>
+        <div class="controls">
+          <button class="go" id="find">Find the players</button>
+          <label class="button">Use your own photo<input class="sr" id="own" type="file" accept="image/*"></label>
+          <span id="status" role="status">Loading the detector, 17 MB the first time.</span>
+        </div>
+        <p class="credit" id="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:US_Navy_051016-N-9860Y-539_U.S._Navy_Machinist%27s_Mate_2nd_Class_Samuel_Nah,_left,_chases_down_the_ball_during_an_all-star_game_that_wrapped_up_an_international_soccer_tournament.jpg">U.S. Navy, public domain</a>. Adults, not real customers.</p>
+      </div>
+      <div class="question">
+        <h1>Who is who?</h1>
+        <p class="why">The detector finds each player and cuts them out. It does not know who they are, so the coach picks the name.</p>
+        <ul id="found"></ul>
+      </div>
+    </section>
+    <section class="made">
+      <h2>What each family sees</h2>
+      <ul class="wall three" id="covers"></ul>
+    </section>
+  </main>
+  <footer>
+    <p>This finds people. It does not recognize faces, and nothing leaves your browser. Names are made up.</p>
+    <p>Part of the working prototype for the Product Manager assessment at <a href="https://ajaia.ai">Ajaia</a>. Detector: MediaPipe EfficientDet Lite0, Apache 2.0.</p>
+  </footer>
+  <script src="avatar.js"></script>
+  <script type="module" src="detect.js"></script>
+</body>
+</html>

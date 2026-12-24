@@ -200,6 +200,7 @@ function fresh() {
     sent: false,
     family: 14,
     playingIndex: -1,
+    avatar: Object.fromEntries(NUMBERS.map((n, i) => [n, AVATARS[i % AVATARS.length]])),
   };
 }
 
@@ -308,9 +309,8 @@ function setPlayLabel() {
   b.setAttribute('aria-pressed', checkPlayer.playing);
 }
 
-function numberCard(n) {
-  return `<div class="number-card"><span>${n}</span><b>${first(n)}</b></div>`;
-}
+// No confirmed clip means the family's avatar with the kid's number, never a guess.
+const avatarCard = (n) => avatarSVG(S.avatar[n], n);
 
 function viewCovers() {
   const left = waiting().length;
@@ -332,8 +332,8 @@ function viewCovers() {
       ${NUMBERS.map((n) => {
         const c = coverOf(n);
         const count = reelOf(n).length;
-        return `<li><div class="cover" data-n="${n}">${c ? scene(c, { crop: true }) : numberCard(n)}</div>
-          <b>${ROSTER[n].name}</b><small>${c ? plural(count, 'clip') : 'No clear clip, so a number card'}</small></li>`;
+        return `<li><div class="cover" data-n="${n}">${c ? scene(c, { crop: true }) : avatarCard(n)}</div>
+          <b>${ROSTER[n].name}</b><small>${c ? plural(count, 'clip') : 'No clear clip, so an avatar'}</small></li>`;
       }).join('')}
     </ul>
   </section>`;
@@ -358,7 +358,7 @@ function viewParent() {
     <div class="phone">
       <h1>${first(n)}’s reel</h1>
       <div class="screen">
-        ${playing ? scene(playing, { crop: true }) : cover ? scene(cover, { crop: true }) : numberCard(n)}
+        ${playing ? scene(playing, { crop: true }) : cover ? scene(cover, { crop: true }) : avatarCard(n)}
         ${reel.length && !playing ? '<button class="primary" data-act="watch">Play reel</button>' : ''}
       </div>
       ${removed.length ? `<p class="removed">${plural(removed.length, 'clip')} removed. ${COACH} will check ${removed.length === 1 ? 'it' : 'them'} again.</p>` : ''}
@@ -366,7 +366,8 @@ function viewParent() {
           <div class="thumb" data-id="${c.id}">${scene(c, { crop: true })}</div>
           <span><b>${c.kind}</b><small>${c.at}</small></span>
           <button data-act="report" data-id="${c.id}" aria-label="${c.kind} at ${c.at} is not my kid">Not my kid</button></li>`).join('')}</ul>`
-        : `<p class="none">No clear clip of ${first(n)} this week. The team recap still has the whole game.</p>`}
+        : `<p class="none">No clear clip of ${first(n)} this week, so the cover is an avatar.</p>
+          <div class="picker"><b>Pick ${first(n)}’s avatar</b><div>${AVATARS.map((a) => `<button data-act="avatar" data-kind="${a}" aria-pressed="${a === S.avatar[n]}">${avatarSVG(a, n)}</button>`).join('')}</div></div>`}
     </div>
     <div class="families">
       <h2>See it as another family</h2>
@@ -427,6 +428,7 @@ document.addEventListener('click', (e) => {
   }
   if (act === 'send') { S.sent = true; render(); say(`Sent to ${NUMBERS.length} families.`); undoTo = null; }
   if (act === 'family') { S.family = Number(b.dataset.n); S.playingIndex = -1; render(); }
+  if (act === 'avatar') { S.avatar[S.family] = b.dataset.kind; render(); }
   if (act === 'watch') { S.playingIndex = 0; render(); }
   if (act === 'report') report(b.dataset.id);
   if (act === 'undo' && undoTo) { S = undoTo; undoTo = null; toast.classList.remove('show'); render(); }
